@@ -1,7 +1,8 @@
 # Minecraft Mods
 
 My Fabric mods and mod edits for **Minecraft Java 26.2**. Every mod here is a single `.jar` you
-drop into your `mods` folder. Download them from the **[Releases page](https://github.com/Kenny14653/MinecraftMods/releases)**.
+drop into your `mods` folder. Download them from the **[Releases page](https://github.com/Kenny14653/MinecraftMods/releases)**
+or straight from the [downloads folder](downloads/).
 
 > Fan-made mods. Not affiliated with Mojang or with the authors of the original mods that some of
 > these are based on. Back up your worlds before trying new mods.
