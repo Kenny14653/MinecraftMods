@@ -5,7 +5,7 @@ An edit of [FallingTree](https://www.curseforge.com/minecraft/mc-mods/falling-tr
 tree, but there's **no size limit**, so huge trees (giant spruces, mangroves, modded trees) come
 down in one go.
 
-**Download:** [FallingTree-26.2-25-nolimit.jar](https://github.com/Kenny14653/MinecraftMods/blob/main/downloads/FallingTree-26.2-25-nolimit.jar) · Minecraft 26.2 ·
+**Download:** [FallingTree-26.2-25-nolimit.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/fallingtree-no-limit-v25) · Minecraft 26.2 ·
 Fabric · needs Fabric API. Remove the original FallingTree jar first.
 
 ## PATCH

@@ -3,7 +3,7 @@
 Raises the maximum level of every enchantment to **255**. Enchantments that only have one level (Silk Touch, Mending, Infinity,
 Channeling, curses) are left alone, and Lure stops at 5.
 
-**Download:** [max-level-255-1_0_0.jar](https://github.com/Kenny14653/MinecraftMods/blob/main/downloads/max-level-255-1_0_0.jar) · Minecraft 26.2 · Fabric ·
+**Download:** [max-level-255-1_0_0.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-255-v1.0.0) · Minecraft 26.2 · Fabric ·
 needs Fabric API
 
 This is an edit of the *Max Level 10* mod (CC0, public domain), which raised the limit to 10. The
