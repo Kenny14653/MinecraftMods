@@ -10,7 +10,7 @@ An edit of [World Finder](https://www.curseforge.com/minecraft/mc-mods/world-fin
   arrive, and which dimension it's in if you're somewhere else. A **Clear target** button appears
   next to the checkbox. `/locate` results are tracked too.
 
-**Download:** [worldfinder-fabric-26.2-0.2.1-1-coords.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/world-finder-coords-v0.2.1-1) ·
+**Download:** [worldfinder-fabric-26.2-0.2.1-1-coords.jar](https://github.com/Kenny14653/MinecraftMods/blob/main/downloads/worldfinder-fabric-26.2-0.2.1-1-coords.jar) ·
 Minecraft 26.2 · Fabric · needs Fabric API. Remove the original World Finder jar first.
 
 ## PATCH

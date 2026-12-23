@@ -5,7 +5,7 @@ by **Requios** (source: <https://github.com/Requios/effortless-building-multi>, 
 **Functional Settings** (the server config button in the radial menu) work in every world without
 turning on cheats or being an operator.
 
-**Download:** [effortlessbuilding-fabric-26.2-4.3-unlocked.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/effortless-building-unlocked-v4.3)
+**Download:** [effortlessbuilding-fabric-26.2-4.3-unlocked.jar](https://github.com/Kenny14653/MinecraftMods/blob/main/downloads/effortlessbuilding-fabric-26.2-4.3-unlocked.jar)
 · Minecraft 26.2 · Fabric · needs Fabric API. Remove the original Effortless Building jar first.
 
 ## PATCH
