@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:netherrack",
+    "n": "minecraft:netherite_ingot",
+    "f": "minecraft:flint_and_steel"
+  },
+  "pattern": [
+    "#n#",
+    "nfn",
+    "###"
+  ],
+  "result": {
+    "id": "netherrack_furnace:netherrack_furnace"
+  }
+}

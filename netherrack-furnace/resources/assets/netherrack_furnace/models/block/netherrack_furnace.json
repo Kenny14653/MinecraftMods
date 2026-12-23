@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "netherrack_furnace:block/netherrack_furnace_south",
+    "down": "netherrack_furnace:block/netherrack_furnace_down",
+    "up": "netherrack_furnace:block/netherrack_furnace_up",
+    "north": "netherrack_furnace:block/netherrack_furnace_north",
+    "south": "netherrack_furnace:block/netherrack_furnace_south",
+    "east": "netherrack_furnace:block/netherrack_furnace_east",
+    "west": "netherrack_furnace:block/netherrack_furnace_west"
+  }
+}

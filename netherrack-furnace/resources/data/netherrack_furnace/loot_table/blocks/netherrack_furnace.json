@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [ "minecraft:custom_name" ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "netherrack_furnace:netherrack_furnace"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "netherrack_furnace:blocks/netherrack_furnace"
+}

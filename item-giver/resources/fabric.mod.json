@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "itemgiver",
+  "version": "2.1.0",
+  "name": "Item Giver",
+  "description": "Press G for a menu that gives any item (creative items, variants, other mods, hidden blocks) with favorites, an item editor, kits, mob spawning, build tools, random generators, inventory sorting and server admin settings.",
+  "authors": [
+    "Made with Claude"
+  ],
+  "license": "MIT",
+  "icon": "assets/itemgiver/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.itemgiver.ItemGiver"
+    ],
+    "client": [
+      "dev.itemgiver.client.ItemGiverClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

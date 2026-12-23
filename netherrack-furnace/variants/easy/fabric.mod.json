@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "netherrack_furnace",
+  "version": "1.0.0",
+  "name": "Netherrack Furnace (Easy Recipe)",
+  "description": "A fast netherrack furnace with infinite fuel. Port of the Bedrock add-on by willy. Craft it with 8 netherrack in a ring.",
+  "authors": [
+    "willy (original Bedrock add-on)",
+    "Java port"
+  ],
+  "icon": "assets/netherrack_furnace/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.netherrackfurnace.NetherrackFurnace"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
