@@ -1,37 +1,18 @@
 {
-	"schemaVersion": 1,
-	"id": "max-enchant",
-	"version": "1.0.0",
-	"name": "Max Enchant",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/max-enchant/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"net.anas.maxenchantmod.MaxEnchant"
-		],
-		"client": [
-			"net.anas.maxenchantmod.client.MaxEnchantClient"
-		],
-		"fabric-datagen": [
-			"net.anas.maxenchantmod.MaxEnchantDataGenerator"
-		]
-	},
-	"mixins": [
-		"max-enchant.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "max-enchant",
+  "version": "2.0.0",
+  "name": "Max Enchant",
+  "description": "Press J to max enchant your held item (keeps its enchantments, never lowers a level). Shift+J does your armor and hands. No menus: extra keys in Controls, /maxenchant commands (no cheats needed) for inventory, undo, repeat, copy, presets and exact levels, and config/maxenchant.json for exclusions, curses, caps, clashing, modded enchantments and permissions.",
+  "authors": ["Kenny14653", "Made with Claude"],
+  "contact": {"sources": "https://github.com/Kenny14653/MinecraftMods"},
+  "license": "CC0-1.0",
+  "icon": "assets/max-enchant/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.anas.maxenchantmod.MaxEnchant"],
+    "client": ["net.anas.maxenchantmod.client.MaxEnchantClient"]
+  },
+  "depends": {"fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=21", "fabric-api": "*"},
+  "suggests": {"max-level": "*"}
 }

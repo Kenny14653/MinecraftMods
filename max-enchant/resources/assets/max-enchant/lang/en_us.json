@@ -1,0 +1,7 @@
+{
+  "key.maxenchant.apply": "Max enchant held item (Shift: armor and hands)",
+  "key.maxenchant.inventory": "Max enchant whole inventory",
+  "key.maxenchant.undo": "Undo last Max Enchant change",
+  "key.maxenchant.repeat": "Repeat last enchantments on held item",
+  "key.maxenchant.copy": "Copy off-hand enchantments to main hand"
+}
