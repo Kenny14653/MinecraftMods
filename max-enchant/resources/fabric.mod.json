@@ -1,18 +1,37 @@
 {
-  "schemaVersion": 1,
-  "id": "max-enchant",
-  "version": "2.0.2",
-  "name": "Max Enchant",
-  "description": "Press J to put your chosen enchantments (or every fitting one) on your held item at max level. Shift+J opens the menu to choose them per item, plus: any enchantment at any level (up to 255) on the item you hold or wear, with categories, descriptions, a preview, presets, batch enchanting, copy/move, random and multiply tools, auto max, and server rules.",
-  "authors": ["Kenny14653", "Made with Claude"],
-  "contact": {"sources": "https://github.com/Kenny14653/MinecraftMods"},
-  "license": "CC0-1.0",
-  "icon": "assets/max-enchant/icon.png",
-  "environment": "*",
-  "entrypoints": {
-    "main": ["net.anas.maxenchantmod.MaxEnchant"],
-    "client": ["net.anas.maxenchantmod.client.MaxEnchantClient"]
-  },
-  "depends": {"fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*"},
-  "suggests": {"max-level": "*"}
+	"schemaVersion": 1,
+	"id": "max-enchant",
+	"version": "1.0.0",
+	"name": "Max Enchant",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/max-enchant/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.anas.maxenchantmod.MaxEnchant"
+		],
+		"client": [
+			"net.anas.maxenchantmod.client.MaxEnchantClient"
+		],
+		"fabric-datagen": [
+			"net.anas.maxenchantmod.MaxEnchantDataGenerator"
+		]
+	},
+	"mixins": [
+		"max-enchant.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
 }

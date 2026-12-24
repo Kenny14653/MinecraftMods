@@ -12,7 +12,7 @@ new Minecraft version.
 | `item-giver/` | Item Giver source (`src/main` runs on both sides, `src/client` only on the client) and `resources/` (fabric.mod.json, textures, language file) | Yes |
 | `effect-menu/` | Effect Menu source and resources | Yes |
 | `netherrack-furnace/` | Furnace source, resources, and `variants/` (the files that differ between Easy, Normal and Hard) | Yes, one jar per variant |
-| `max-level/` | Max Level source (with its mixin) and resources | Yes |
+| `max-level-255/` | Max Level 255 source and resources | Yes |
 | `max-enchant/` | Max Enchant source and resources | Yes |
 | `patches/` | Edits of other people's mods: what changed, and the changed classes | No, see `patches/README.md` |
 | `build.ps1`, `build.sh` | Build scripts for Windows and Linux/macOS | |

@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 
 public record EnchantRequestPayload() implements CustomPacketPayload
 {
-    public static final CustomPacketPayload.Type<EnchantRequestPayload> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("max-enchant", "enchant_request"));
+    public static final CustomPacketPayload.Type<EnchantRequestPayload> TYPE = new CustomPacketPayload.Type(Identifier.fromNamespaceAndPath((String)"max-enchant", (String)"enchant_request"));
     public static final StreamCodec<FriendlyByteBuf, EnchantRequestPayload> CODEC = StreamCodec.unit(new EnchantRequestPayload());
 
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
