@@ -125,25 +125,25 @@ public class MaxEnchant implements ModInitializer {
         return stack.is(Items.ENCHANTED_BOOK) || stack.is(Items.BOOK) || EnchantRules.INSTANCE.allowAnyItem || h.value().canEnchant(stack);
     }
 
-    /** Puts every allowed, fitting enchantment on the item at its highest allowed level. silk: 0 random, 1 Silk Touch, 2 Fortune. */
+    /** Puts every allowed, fitting enchantment on the item at its highest allowed level, without clashes. silk: 0 random, 1 Silk Touch, 2 Fortune. */
     public static int maxAll(ItemStack stack, HolderLookup.Provider regs, int silk) {
         EnchantRules r = EnchantRules.INSTANCE;
         boolean useSilk = silk == 1 || (silk == 0 && RANDOM.nextBoolean());
-        ItemEnchantments.Mutable m = new ItemEnchantments.Mutable(EnchantmentHelper.getEnchantmentsForCrafting(stack));
-        int n = 0;
+        List<Holder.Reference<Enchantment>> all = new ArrayList<>(regs.lookupOrThrow(Registries.ENCHANTMENT).listElements().toList());
+        all.sort(java.util.Comparator.comparingInt((Holder.Reference<Enchantment> h) -> Priority.rank(id(h))).thenComparing(MaxEnchant::id));
+        ItemEnchantments.Mutable m = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
         List<Holder<Enchantment>> kept = new ArrayList<>();
-        for (Holder.Reference<Enchantment> h : regs.lookupOrThrow(Registries.ENCHANTMENT).listElements().toList()) {
+        for (Holder.Reference<Enchantment> h : all) {
             String id = id(h);
             if (r.check(id, h.is(EnchantmentTags.CURSE)) != null || !fits(h, stack)) continue;
             if (id.equals("minecraft:silk_touch") && !useSilk) continue;
             if (id.equals("minecraft:fortune") && useSilk) continue;
-            if (!r.allowIncompatible && kept.stream().anyMatch(k -> !Enchantment.areCompatible(k, h))) continue;
+            if (kept.stream().anyMatch(k -> !Enchantment.areCompatible(k, h))) continue;
             m.set(h, Math.min(r.capFor(id), Math.max(1, h.value().getMaxLevel())));
             kept.add(h);
-            n++;
         }
         EnchantmentHelper.setEnchantments(stack, m.toImmutable());
-        return n;
+        return kept.size();
     }
 
     private static void quick(MinecraftServer s, ServerPlayer p, QuickPayload q) {

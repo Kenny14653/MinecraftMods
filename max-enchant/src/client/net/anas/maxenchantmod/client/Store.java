@@ -42,6 +42,8 @@ public final class Store {
 
     public List<String> favorites = new ArrayList<>();
     public List<String> recent = new ArrayList<>();
+    /** Item id -> the enchantments J puts on that kind of item. Not listed = J picks a clash-free set itself. */
+    public Map<String, List<String>> jChoices = new java.util.HashMap<>();
     public List<Preset> presets = new ArrayList<>();
     public boolean presetsCreated = false;
     public String category = "fits";
@@ -60,6 +62,7 @@ public final class Store {
             if (instance.favorites == null) instance.favorites = new ArrayList<>();
             if (instance.recent == null) instance.recent = new ArrayList<>();
             if (instance.presets == null) instance.presets = new ArrayList<>();
+            if (instance.jChoices == null) instance.jChoices = new java.util.HashMap<>();
             if (!instance.presetsCreated) {
                 instance.presets.addAll(defaults());
                 instance.presetsCreated = true;

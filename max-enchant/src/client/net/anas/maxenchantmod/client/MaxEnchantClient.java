@@ -2,8 +2,6 @@ package net.anas.maxenchantmod.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.anas.maxenchantmod.Slots;
-import net.anas.maxenchantmod.network.EnchantRequestPayload;
-import net.anas.maxenchantmod.network.QuickPayload;
 import net.anas.maxenchantmod.network.RulesPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -41,11 +39,6 @@ public class MaxEnchantClient implements ClientModInitializer {
     }
 
     private static void quickMax(Minecraft mc) {
-        if (mc.player.getMainHandItem().isEmpty()) return;
-        if (ClientPlayNetworking.canSend(QuickPayload.TYPE)) {
-            ClientPlayNetworking.send(new QuickPayload(QuickPayload.MAX, Slots.MAIN_HAND, Store.get().silk));
-        } else if (ClientPlayNetworking.canSend(EnchantRequestPayload.TYPE)) {
-            ClientPlayNetworking.send(new EnchantRequestPayload()); // a 1.0 server
-        }
+        JPicks.apply(Slots.MAIN_HAND);
     }
 }

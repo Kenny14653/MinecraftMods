@@ -141,9 +141,9 @@ public class EnchantScreen extends Base {
         });
         button("Apply", px, by, b4, "Put the planned enchantments on the item", this::apply);
         button("Undo", px + b4 + 3, by, b4, "Forget your changes and show the item as it is", EnchantScreen::revert);
-        button("Max all", px + 2 * (b4 + 3), by, b4, "Right away: every allowed enchantment that fits, at the highest level", () -> {
+        button("J now", px + 2 * (b4 + 3), by, b4, "Do what J does: put the ticked (J) enchantments on this item at max level", () -> {
             if (item().isEmpty()) { toast("No item in " + Slots.name(target)); return; }
-            if (Rules.installed()) ClientPlayNetworking.send(new QuickPayload(QuickPayload.MAX, target, st.silk));
+            JPicks.apply(target);
             revert();
         });
         button("Clear", px + 3 * (b4 + 3), by, pw - 3 * (b4 + 3), "Right away: remove every enchantment", () -> {
@@ -186,7 +186,7 @@ public class EnchantScreen extends Base {
             toast("Saved as \"" + p.name + "\"");
         });
         int sx = px + 2 * (b4 + b4 / 2) + 6;
-        button("Silk: " + SILK[st.silk].split(" ")[0], sx, by, px + pw - sx, "Max all picks Silk Touch, Fortune, or one at random", () -> {
+        button("Silk: " + SILK[st.silk].split(" ")[0], sx, by, px + pw - sx, "When J picks for you: Silk Touch, Fortune, or one at random each time", () -> {
             st.silk = (st.silk + 1) % 3; Store.save(); rebuildWidgets();
         });
         by += 22;
@@ -304,7 +304,14 @@ public class EnchantScreen extends Base {
             Integer lv = plan.get(i.id());
             String lvText = lv == null ? "-" : roman(lv);
             int ctrlW = font.width("[-]") + font.width("[+]") + 40;
-            g.text(font, (fav ? "\u2605 " : "") + fit(font, i.name(), listW - ctrlW - 16), listX + 3, y + 3, fav ? 0xFFFFD040 : color, false);
+            boolean picked = fits && why == null && JPicks.isPicked(stack, i.id());
+            if (fits && why == null && !i.curse()) {
+                g.fill(listX + 3, y + 3, listX + 11, y + 11, 0xFF000000);
+                if (picked) g.fill(listX + 4, y + 4, listX + 10, y + 10, 0xFF60E060);
+                final String tid = i.id();
+                hots.add(new Hot(listX, y, 14, 14, 0, () -> JPicks.toggle(item(), tid)));
+            }
+            g.text(font, (fav ? "\u2605 " : "") + fit(font, i.name(), listW - ctrlW - 28), listX + 15, y + 3, fav ? 0xFFFFD040 : color, false);
             int cx = listX + listW - ctrlW;
             final String id = i.id();
             link(g, "[-]", cx, y + 3, 0xFF80C0FF, () -> {
@@ -321,7 +328,7 @@ public class EnchantScreen extends Base {
                 plan.put(id, Math.min(capOf(id), cur == null ? 1 : cur + step));
                 dirty = true;
             });
-            hots.add(new Hot(listX, y, listW - ctrlW, 14, 0, () -> selected = id));
+            hots.add(new Hot(listX + 14, y, listW - ctrlW - 14, 14, 0, () -> selected = id));
             hots.add(new Hot(listX, y, listW - ctrlW, 14, 1, () -> {
                 if (plan.containsKey(id)) plan.remove(id); else plan.put(id, Rules.maxFor(i));
                 dirty = true;
@@ -329,28 +336,33 @@ public class EnchantScreen extends Base {
             hots.add(new Hot(listX, y, listW - ctrlW, 14, 2, () -> { if (!st.favorites.remove(id)) st.favorites.add(id); Store.save(); }));
         }
         if (shown.isEmpty()) g.text(font, stack.isEmpty() ? "Hold an item, or pick All." : "Nothing here.", listX + 4, listY + 4, 0xFF888888, false);
-        g.text(font, "Left: pick  Right: add/remove at max  Middle: favorite  [-]/[+]: level (Shift: 10)", listX, listY + rows * 14 + 4, 0xFF777777, false);
+        g.text(font, "Box: what J puts on this kind of item.  [-]/[+]: plan levels yourself, then Apply", listX, listY + rows * 14 + 4, 0xFF777777, false);
 
         // Panel
         g.fill(px - 2, 42, px + pw + 2, height - 4, 0xC0101010);
         g.item(stack, px + 2, 44);
         g.text(font, fit(font, stack.isEmpty() ? "Nothing in " + Slots.name(target) : stack.getHoverName().getString(), pw - 24), px + 22, 48,
                 0xFFFFFFFF, false);
-        int y = 64;
-        if (dirty) g.text(font, "Changed (press Apply)", px + pw - font.width("Changed (press Apply)") - 2, 34, 0xFFFFC060, false);
-        List<String> ids = new ArrayList<>(plan.keySet());
-        int maxLines = 5;
-        for (int k = 0; k < Math.min(maxLines, ids.size()); k++) {
-            String id = ids.get(k);
-            String line = Catalog.name(id) + " " + roman(plan.get(id));
-            g.text(font, fit(font, line, pw - 6), px + 3, y + k * 10, clashes(id) ? 0xFFFF6060 : 0xFFB0A0FF, false);
+        int y = 62;
+        List<Catalog.Info> jset = JPicks.chosen(stack, false);
+        String head = stack.isEmpty() ? "" : "J gives it (" + (JPicks.custom(stack) ? "your picks" : "automatic") + "):";
+        g.text(font, head, px + 3, y, 0xFFFFFFFF, false);
+        if (JPicks.custom(stack)) link(g, "[reset]", px + pw - font.width("[reset]") - 3, y, 0xFFFF9070, () -> JPicks.reset(item()));
+        y += 11;
+        int maxLines = 4;
+        StringBuilder line = new StringBuilder();
+        List<String> jl = new ArrayList<>();
+        for (Catalog.Info i : jset) {
+            String part = i.name() + " " + roman(Rules.maxFor(i));
+            if (font.width(line + ", " + part) > pw - 6 && line.length() > 0) { jl.add(line.toString()); line = new StringBuilder(); }
+            line.append(line.length() > 0 ? ", " : "").append(part);
         }
-        if (ids.size() > maxLines) g.text(font, "+" + (ids.size() - maxLines) + " more", px + 3, y + maxLines * 10, 0xFF888888, false);
-        if (ids.isEmpty()) g.text(font, "No enchantments planned", px + 3, y, 0xFF777777, false);
-        boolean anyClash = ids.stream().anyMatch(this::clashes);
+        if (line.length() > 0) jl.add(line.toString());
+        for (int k = 0; k < Math.min(maxLines, jl.size()); k++) g.text(font, jl.get(k), px + 3, y + k * 10, 0xFFB0A0FF, false);
+        if (jl.size() > maxLines) g.text(font, "...", px + pw - 12, y + (maxLines - 1) * 10, 0xFF888888, false);
+        if (jset.isEmpty() && !stack.isEmpty()) g.text(font, "Nothing ticked: J won't change it", px + 3, y, 0xFF888888, false);
+        if (dirty) g.text(font, "Plan changed: " + plan.size() + " (press Apply)", px + 3, 108, 0xFFFFC060, false);
         y = 118;
-        if (anyClash) g.text(font, Rules.r().allowIncompatible ? "Red ones normally clash (allowed here)" : "Red ones clash and will be skipped",
-                px + 3, 108, 0xFFFF8080, false);
         Catalog.Info sel = selected == null ? null : Catalog.byId(selected);
         if (sel != null) {
             String why = Rules.blocked(sel);
