@@ -1,4 +1,4 @@
 {
-  "key.maxenchant.apply": "Open Max Enchant",
-  "key.maxenchant.quick": "Max enchant held item (no menu)"
+  "key.maxenchant.apply": "Max enchant held item (Shift: open menu)",
+  "key.maxenchant.menu": "Open Max Enchant menu"
 }

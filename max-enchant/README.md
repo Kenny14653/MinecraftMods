@@ -1,15 +1,20 @@
 # Max Enchant
 
-Press **J** for an enchanting menu: put any enchantment at any level (up to 255) on the item you're
-holding or wearing, see what each one does, preview the result, and apply it. Comes with presets,
+Press **J** to max enchant the item in your hand right away, like 1.0. Press **Shift+J** for an
+enchanting menu: put any enchantment at any level (up to 255) on the item you're holding or wearing, see what each one does, preview the result, and apply it. Comes with presets,
 batch enchanting, copy and move, random and multiply tools, auto max, and server rules.
 
-**Download:** [max-enchant-2.0.0.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-enchant-v2.0.0) · Minecraft 26.2 · Fabric · needs Fabric API
+**Download:** [max-enchant-2.0.1.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-enchant-v2.0.1) · Minecraft 26.2 · Fabric · needs Fabric API
 Works best with [Max Level](../max-level/), so levels above Minecraft's normal max also work in anvils.
 
-> **Changed in 2.0:** J now opens the menu. The old instant "max enchant my held item" is the
-> **Max all** button, `/maxenchant`, or the key "Max enchant held item (no menu)". That key has no
-> default, so set one in Options → Controls → Key Binds → Miscellaneous.
+## Keys
+| Key | What it does |
+|---|---|
+| **J** | Max enchant the item in your hand right away: every allowed enchantment that fits, at the highest level (Silk Touch or Fortune is picked as set on the Enchant page) |
+| **Shift+J** | Open the menu |
+
+Change J, or give the menu its own key ("Open Max Enchant menu", no default), in Options → Controls →
+Key Binds → Miscellaneous.
 
 ## Enchant page
 - **Item:** switch between main hand, off hand, helmet, chestplate, leggings and boots. Books become
@@ -51,6 +56,7 @@ plan, and **Export / Import** files in `config/maxenchant/presets`.
 Install it on the server too. A 1.0 client on a 2.0 server can still press J to max its held item.
 
 ## Changelog
+- **2.0.1:** J max enchants your held item instantly again, like 1.0. Shift+J opens the menu.
 - **2.0.0:** Enchanting menu, categories, descriptions, search, favorites, recent, preview, custom
   levels, quick levels, copy, paste and move, random, multiply, presets with batch apply and
   import/export, armor and off-hand targets, auto max, server rules with permissions and per-enchantment

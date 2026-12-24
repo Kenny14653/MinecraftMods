@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "max-enchant",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "name": "Max Enchant",
-  "description": "Press J for an enchanting menu: any enchantment at any level (up to 255) on the item you hold or wear, with categories, descriptions, a preview, presets, batch enchanting, copy/move, random and multiply tools, auto max, and server rules.",
+  "description": "Press J to max enchant your held item instantly, or Shift+J for an enchanting menu: any enchantment at any level (up to 255) on the item you hold or wear, with categories, descriptions, a preview, presets, batch enchanting, copy/move, random and multiply tools, auto max, and server rules.",
   "authors": ["Kenny14653", "Made with Claude"],
   "contact": {"sources": "https://github.com/Kenny14653/MinecraftMods"},
   "license": "CC0-1.0",
