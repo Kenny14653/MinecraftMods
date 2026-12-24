@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "max-level",
+  "version": "2.0.0",
+  "name": "Max Level",
+  "description": "Raises enchantment max levels (255 by default) with a settings screen: global max, per-enchantment limits, safety caps, anvil options, per-world rules and presets.",
+  "authors": ["Kenny14653", "Made with Claude"],
+  "contact": {"sources": "https://github.com/Kenny14653/MinecraftMods"},
+  "license": "CC0-1.0",
+  "icon": "assets/max-level/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.anas.maxlevel.MaxLevel"],
+    "client": ["net.anas.maxlevel.client.MaxLevelClient"]
+  },
+  "mixins": ["max-level.mixins.json"],
+  "depends": {"fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*"},
+  "breaks": {"max-level-10": "*"}
+}

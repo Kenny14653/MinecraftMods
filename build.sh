@@ -6,7 +6,7 @@
 # folder, so play Minecraft 26.2 with Fabric once first. Set MINECRAFT_DIR if yours is somewhere else.
 set -euo pipefail
 cd "$(dirname "$0")"
-MODS=(item-giver effect-menu netherrack-furnace max-level-255)
+MODS=(item-giver effect-menu netherrack-furnace max-level max-enchant)
 MC="${MINECRAFT_DIR:-$HOME/.minecraft}"
 RELEASE="${JAVA_RELEASE:-25}"
 [ $# -ge 1 ] || { echo "Usage: ./build.sh <$(IFS='|'; echo "${MODS[*]}")|all>"; exit 1; }

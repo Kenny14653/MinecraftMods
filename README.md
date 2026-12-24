@@ -12,7 +12,8 @@ or straight from the [downloads folder](downloads/).
 | [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, inventory sorting and server settings. | **G** | [v2.1.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.1.0) |
 | [Effect Menu](effect-menu/) | Give yourself any potion effect at any level and time, several at once, with presets, one-click tools, a random generator, automation and an effect HUD. | **K** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/effect-menu-v2.0.0) |
 | [Netherrack Furnace](netherrack-furnace/) | Java port of willy's Bedrock add-on: a faster furnace made from netherrack. Easy, Normal and Hard recipe versions. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/netherrack-furnace-v1.0.0) |
-| [Max Level 255](max-level-255/) | Raises the max level of every enchantment to 255. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-255-v1.0.0) |
+| [Max Level](max-level/) | Raises enchantment max levels (255 by default) with a settings screen: global max, per-enchantment limits, safety caps, anvil options, per-world rules. | **U** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-v2.0.0) |
+| [Max Enchant](max-enchant/) | An enchanting menu for the item you hold or wear: any enchantment at any level, preview, presets, batch enchanting, copy/move, auto max. | **J** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-enchant-v2.0.0) |
 | [FallingTree: No Limit](patches/fallingtree-no-limit/) | Edited FallingTree with no tree size limit, so giant trees fall in one go. | none | [v25-nolimit](https://github.com/Kenny14653/MinecraftMods/releases/tag/fallingtree-no-limit-v25) |
 | [Effortless Building: Unlocked](patches/effortless-building-unlocked/) | Edited Effortless Building where Functional Settings work without cheats or operator status. | none | [v4.3-unlocked](https://github.com/Kenny14653/MinecraftMods/releases/tag/effortless-building-unlocked-v4.3) |
 | [World Finder: Coords](patches/world-finder-coords/) | Edited World Finder with an on-screen coordinates checkbox and structure tracking (distance and direction). | none | [v0.2.1-1-coords](https://github.com/Kenny14653/MinecraftMods/releases/tag/world-finder-coords-v0.2.1-1) |
@@ -53,8 +54,10 @@ Each mod has its own page with full instructions. The short version:
   Look, Admin.
 - **Netherrack Furnace:** craft it (see its page for the recipe) and use it like a furnace. It
   smelts faster.
-- **Max Level 255, FallingTree No Limit, Effortless Building Unlocked:** nothing to open; they just
-  work.
+- **Max Level:** works on its own. Press **U** to change the max levels and anvil rules.
+- **Max Enchant:** press **J**, pick enchantments and levels for the item you hold, then **Apply**
+  (or **Max all** for everything at once).
+- **FallingTree No Limit, Effortless Building Unlocked:** nothing to open; they just work.
 - **World Finder Coords:** open World Finder's map and tick **Show coords**. Click **Chat** on a
   structure to track it under your coordinates.
 
@@ -80,13 +83,16 @@ See [BUILDING.md](BUILDING.md).
 
 ## Licenses
 - **Item Giver**, the build script and the docs: [MIT](LICENSE).
-- **Effect Menu** and **Max Level 255**: CC0 (public domain).
+- **Effect Menu**, **Max Level** and **Max Enchant**: CC0 (public domain).
 - **FallingTree**, **Effortless Building** and **World Finder** edits: LGPL-3.0, the same as the
   originals. Credit and the original source links are on each page.
 - **Netherrack Furnace**: the design, textures and recipes come from **willy**'s Bedrock add-on.
   See [its page](netherrack-furnace/) for credit.
 
 ## Changelog
+- **2026-12-24:** Max Level 2.0.0 (renamed from Max Level 255; settings screen, per-enchantment
+  limits, safety caps, anvil options, per-world rules). Added Max Enchant 2.0.0 (enchanting menu,
+  presets, batch enchanting, auto max, server rules).
 - **2026-12-23:** Effect Menu 2.0.0 (categories, multi-effect apply, presets, tools, random
   generator, active effects manager, automation, effect HUD, themes, server rules).
 - **2026-12-23:** Repo created. Item Giver 2.1.0 (kits, mobs, build tools, random items, inventory

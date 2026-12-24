@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$Mods = 'item-giver', 'effect-menu', 'netherrack-furnace', 'max-level-255'
+$Mods = 'item-giver', 'effect-menu', 'netherrack-furnace', 'max-level', 'max-enchant'
 
 if (-not (Get-Command javac -ErrorAction SilentlyContinue)) {
     throw "javac not found. Install JDK 25 (for example Eclipse Temurin 25), then open a new PowerShell window."
