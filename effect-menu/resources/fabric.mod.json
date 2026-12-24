@@ -1,20 +1,27 @@
 {
-	"schemaVersion": 1,
-	"id": "effectmenu",
-	"version": "1.0.0",
-	"name": "Effect Menu",
-	"description": "Press K to open a menu and give yourself any potion effect, no commands needed.",
-	"authors": ["You"],
-	"license": "CC0-1.0",
-	"environment": "*",
-	"entrypoints": {
-		"main": ["dev.effectmenu.EffectMenu"],
-		"client": ["dev.effectmenu.client.EffectMenuClient"]
-	},
-	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "effectmenu",
+  "version": "2.0.0",
+  "name": "Effect Menu",
+  "description": "Press K for a full status-effect control center: categories, search, favorites, multi-effect apply, presets, special tools, random generator, active effects manager, automation, an effect HUD, themes and server rules.",
+  "authors": [
+    "Kenny14653",
+    "Made with Claude"
+  ],
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.effectmenu.EffectMenu"
+    ],
+    "client": [
+      "dev.effectmenu.client.EffectMenuClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }

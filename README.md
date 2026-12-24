@@ -10,7 +10,7 @@ or straight from the [downloads folder](downloads/).
 | Mod | What it does | Key | Download |
 |---|---|---|---|
 | [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, inventory sorting and server settings. | **G** | [v2.1.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.1.0) |
-| [Effect Menu](effect-menu/) | Give yourself any potion effect, any level and duration, without commands. | **K** | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/effect-menu-v1.0.0) |
+| [Effect Menu](effect-menu/) | Give yourself any potion effect at any level and time, several at once, with presets, one-click tools, a random generator, automation and an effect HUD. | **K** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/effect-menu-v2.0.0) |
 | [Netherrack Furnace](netherrack-furnace/) | Java port of willy's Bedrock add-on: a faster furnace made from netherrack. Easy, Normal and Hard recipe versions. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/netherrack-furnace-v1.0.0) |
 | [Max Level 255](max-level-255/) | Raises the max level of every enchantment to 255. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-255-v1.0.0) |
 | [FallingTree: No Limit](patches/fallingtree-no-limit/) | Edited FallingTree with no tree size limit, so giant trees fall in one go. | none | [v25-nolimit](https://github.com/Kenny14653/MinecraftMods/releases/tag/fallingtree-no-limit-v25) |
@@ -48,8 +48,9 @@ Each mod has its own page with full instructions. The short version:
 - **Item Giver:** press **G**. Left-click gives the amount you typed, Shift gives a full stack,
   right-click gives one. Ctrl+click opens the item editor. Pages along the top: Items, Kits, Mobs,
   Build, Random, Inventory, Admin.
-- **Effect Menu:** press **K**, pick an effect, set the duration (seconds or `inf`) and level, and
-  click Apply.
+- **Effect Menu:** press **K**, click an effect, set its time and level, and click Apply. Tick several
+  effects to apply them together. Pages along the top: Effects, Active, Presets, Tools, Random, Auto,
+  Look, Admin.
 - **Netherrack Furnace:** craft it (see its page for the recipe) and use it like a furnace. It
   smelts faster.
 - **Max Level 255, FallingTree No Limit, Effortless Building Unlocked:** nothing to open; they just
@@ -86,5 +87,7 @@ See [BUILDING.md](BUILDING.md).
   See [its page](netherrack-furnace/) for credit.
 
 ## Changelog
+- **2026-12-23:** Effect Menu 2.0.0 (categories, multi-effect apply, presets, tools, random
+  generator, active effects manager, automation, effect HUD, themes, server rules).
 - **2026-12-23:** Repo created. Item Giver 2.1.0 (kits, mobs, build tools, random items, inventory
   tools, server admin settings), plus all the earlier mods and edits.
