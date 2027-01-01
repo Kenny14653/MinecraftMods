@@ -190,7 +190,7 @@ public final class ServerOps {
         int action = packed % ORDER_STEP, order = packed / ORDER_STEP;
         var inv = player.getInventory();
         switch (action) {
-            case SORT_MAIN -> { Sorter.sort(Sorter.of(inv, 9, 36), true, order); msg(player, "Sorted your inventory (hotbar kept).", ChatFormatting.GREEN); }
+            case SORT_MAIN -> { Sorter.sort(Sorter.of(inv, 9, 36), true, order); bar(player, "Sorted your inventory (hotbar kept)", ChatFormatting.GREEN); }
             case SORT_ALL -> { Sorter.sort(Sorter.of(inv, 0, 36), true, order); msg(player, "Sorted your whole inventory.", ChatFormatting.GREEN); }
             case STACK -> { Sorter.sort(Sorter.of(inv, 0, 36), false, order); msg(player, "Stacked duplicate items together.", ChatFormatting.GREEN); }
             case SORT_ENDER -> sortEnder(player, order);

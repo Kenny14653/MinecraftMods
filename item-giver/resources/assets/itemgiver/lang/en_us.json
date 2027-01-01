@@ -3,5 +3,5 @@
   "key.itemgiver.open": "Open Item Giver",
   "key.itemgiver.pos1": "Item Giver: set build Pos 1",
   "key.itemgiver.pos2": "Item Giver: set build Pos 2",
-  "key.itemgiver.sort": "Item Giver: sort chest (open or looked at)"
+  "key.itemgiver.sort": "Item Giver: sort inventory or chest"
 }

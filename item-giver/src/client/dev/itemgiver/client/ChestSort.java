@@ -20,19 +20,23 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Sort and Stack buttons inside every chest-like screen, plus a key that sorts the open or looked-at chest. */
+/** Sort and Stack buttons inside every chest-like screen, plus a key that sorts your inventory, the open chest or the looked-at chest. */
 public final class ChestSort {
     private static KeyMapping sortKey;
     private static final Field LEFT = field("leftPos"), TOP = field("topPos"), WIDTH = field("imageWidth"),
-            HEIGHT = field("imageHeight"), LABEL_Y = field("inventoryLabelY"), HOVERED = field("hoveredSlot");
+            HEIGHT = field("imageHeight"), LABEL_Y = field("inventoryLabelY"), HOVERED = field("hoveredSlot"),
+            RECIPE_SEARCH = field(RecipeBookComponent.class, "searchBox");
 
     private ChestSort() {}
 
@@ -41,15 +45,15 @@ public final class ChestSort {
                 "key.itemgiver.sort", InputConstants.Type.KEYSYM, 82 /* R */, KeyMapping.Category.MISC));
 
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
-            if (!(screen instanceof AbstractContainerScreen<?> cs) || screen instanceof CreativeModeInventoryScreen || mc.player == null) return;
-            if (Sorter.storageSlots(cs.getMenu(), mc.player).isEmpty()) return;
+            if (!(screen instanceof AbstractContainerScreen<?> cs) || mc.player == null) return;
             ClientConfig.load();
-            if (ClientConfig.chestButtons && ClientPlayNetworking.canSend(InvPayload.TYPE)) addButtons(cs);
+            if (ClientConfig.chestButtons && isStorage(cs, mc.player) && ClientPlayNetworking.canSend(InvPayload.TYPE)) addButtons(cs);
             ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
                 if (!sortKey.matches(event) || typing(s)) return true;
-                // Over your own inventory it sorts that, anywhere else it sorts the chest.
-                Slot over = (Slot) get(HOVERED, s, null);
-                send(over != null && over.container instanceof Inventory ? ServerOps.SORT_MAIN : ServerOps.SORT_OPEN);
+                Player player = Minecraft.getInstance().player;
+                int action = player == null ? -1 : actionFor((AbstractContainerScreen<?>) s, player);
+                if (action < 0) return true;
+                send(action);
                 return false;
             });
         });
@@ -105,8 +109,40 @@ public final class ChestSort {
         return null;
     }
 
-    private static boolean typing(Screen s) {
-        return s.getFocused() instanceof EditBox box && box.canConsumeInput();
+    private static boolean isStorage(AbstractContainerScreen<?> cs, Player player) {
+        return !(cs instanceof CreativeModeInventoryScreen) && !Sorter.storageSlots(cs.getMenu(), player).isEmpty();
+    }
+
+    /** What the sort key does in this screen, or -1 for nothing. */
+    private static int actionFor(AbstractContainerScreen<?> cs, Player player) {
+        // Your own inventory screen: anywhere on it.
+        if (cs instanceof CreativeModeInventoryScreen creative) return creative.isInventoryOpen() ? ServerOps.SORT_MAIN : -1;
+        if (cs.getMenu() instanceof InventoryMenu) return ServerOps.SORT_MAIN;
+        // Over your own items in any other screen it sorts those, and anywhere else in a chest it sorts the chest.
+        Slot over = (Slot) get(HOVERED, cs, null);
+        if (over != null && over.container instanceof Inventory) return ServerOps.SORT_MAIN;
+        return isStorage(cs, player) ? ServerOps.SORT_OPEN : -1;
+    }
+
+    /** True while you're typing in a text box: the recipe book search, an anvil's name box, another mod's search... */
+    static boolean typing(Screen s) {
+        if (s.getFocused() instanceof EditBox box && box.canConsumeInput()) return true;
+        for (Class<?> c = s.getClass(); c != null && c != Screen.class; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                try {
+                    if (EditBox.class.isAssignableFrom(f.getType())) {
+                        f.setAccessible(true);
+                        if (f.get(s) instanceof EditBox box && box.canConsumeInput()) return true;
+                    } else if (RecipeBookComponent.class.isAssignableFrom(f.getType())) {
+                        f.setAccessible(true);
+                        if (RECIPE_SEARCH != null && f.get(s) instanceof RecipeBookComponent<?> book && book.isVisible()
+                                && RECIPE_SEARCH.get(book) instanceof EditBox box && box.canConsumeInput()) return true;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        return false;
     }
 
     private static void send(int action) {
@@ -119,9 +155,11 @@ public final class ChestSort {
         }
     }
 
-    private static Field field(String name) {
+    private static Field field(String name) { return field(AbstractContainerScreen.class, name); }
+
+    private static Field field(Class<?> owner, String name) {
         try {
-            Field f = AbstractContainerScreen.class.getDeclaredField(name);
+            Field f = owner.getDeclaredField(name);
             f.setAccessible(true);
             return f;
         } catch (Exception e) {

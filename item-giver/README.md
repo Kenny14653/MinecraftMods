@@ -5,7 +5,7 @@ and variant, items from other mods, and blocks that normally have no item (end p
 nether portal, lava, water, fire and more). There are also pages for kits, mobs, build tools,
 random items, inventory tools and server settings.
 
-**Download:** [itemgiver-2.2.1.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.1) · Minecraft 26.2 · Fabric · needs Fabric API
+**Download:** [itemgiver-2.2.2.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.2) · Minecraft 26.2 · Fabric · needs Fabric API
 
 ## Keys
 | Key | What it does |
@@ -13,7 +13,7 @@ random items, inventory tools and server settings.
 | **G** | Open Item Giver |
 | **[** | Set build Pos 1 to the block you're looking at |
 | **]** | Set build Pos 2 to the block you're looking at |
-| **R** | Sort the open chest or other storage (over your own inventory it sorts that). While playing, sorts the container you're looking at |
+| **R** | In your inventory: sort it (hotbar kept). In a chest or other storage: sort that, or your own items if the mouse is over them. While playing: sort the container you're looking at |
 
 Change them in **Options → Controls → Key Binds → Miscellaneous**.
 
@@ -85,6 +85,7 @@ of the item.
 - `config/itemgiver-server.json`: server rules.
 
 ## Changelog
+- **2.2.2:** R sorts your inventory without a chest open. It's ignored while you type in a search box.
 - **2.2.1:** Sort and Stack sit beside the "Inventory" label and avoid other mods' buttons (they overlapped Wurst's
   Steal and Store).
 - **2.2.0:** Sort chests, shulker boxes and any other storage: buttons in the container, the R key, sorting
