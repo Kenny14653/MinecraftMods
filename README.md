@@ -9,7 +9,7 @@ or straight from the [downloads folder](downloads/).
 
 | Mod | What it does | Key | Download |
 |---|---|---|---|
-| [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, sorting for your inventory, chests and shulkers, and server settings. | **G**, **R** | [v2.2.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.0) |
+| [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, sorting for your inventory, chests and shulkers, and server settings. | **G**, **R** | [v2.2.1](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.1) |
 | [Effect Menu](effect-menu/) | Give yourself any potion effect at any level and time, several at once, with presets, one-click tools, a random generator, automation and an effect HUD. | **K** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/effect-menu-v2.0.0) |
 | [Netherrack Furnace](netherrack-furnace/) | Java port of willy's Bedrock add-on: a faster furnace made from netherrack. Easy, Normal and Hard recipe versions. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/netherrack-furnace-v1.0.0) |
 | [Max Level 255](max-level-255/) | Raises enchantment max levels to 255, or past it with Max Enchant's Shift+J. | none | [v1.0.1](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-255-v1.0.1) |
@@ -91,6 +91,7 @@ See [BUILDING.md](BUILDING.md).
   See [its page](netherrack-furnace/) for credit.
 
 ## Changelog
+- **2026-12-31:** Item Giver 2.2.1 (buttons no longer overlap Wurst's).
 - **2026-12-31:** Item Giver 2.2.0 (sort chests, shulkers and any other storage) and World Finder waypoints.
 - **2026-12-24:** Back to the 1.0 versions with one change: Max Enchant 1.0.3 and Max Level 255 1.0.1 let the level go past 255 (Shift+J sets it).
 - **2026-12-24:** Max Enchant 2.0.0 and Max Level 2.0.0 (no menus: keys, commands and config files).

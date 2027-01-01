@@ -5,7 +5,7 @@ and variant, items from other mods, and blocks that normally have no item (end p
 nether portal, lava, water, fire and more). There are also pages for kits, mobs, build tools,
 random items, inventory tools and server settings.
 
-**Download:** [itemgiver-2.2.0.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.0) · Minecraft 26.2 · Fabric · needs Fabric API
+**Download:** [itemgiver-2.2.1.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.1) · Minecraft 26.2 · Fabric · needs Fabric API
 
 ## Keys
 | Key | What it does |
@@ -85,6 +85,8 @@ of the item.
 - `config/itemgiver-server.json`: server rules.
 
 ## Changelog
+- **2.2.1:** Sort and Stack sit beside the "Inventory" label and avoid other mods' buttons (they overlapped Wurst's
+  Steal and Store).
 - **2.2.0:** Sort chests, shulker boxes and any other storage: buttons in the container, the R key, sorting
   what you look at, and sorting inside carried shulkers and bundles. Sort by type, name or amount.
 - **2.1.0:** Kits, Mobs, Build, Random, Inventory and Admin pages; give to other players; navigation bar.

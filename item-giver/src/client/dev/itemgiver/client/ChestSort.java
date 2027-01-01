@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -24,11 +25,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Sort and Stack buttons inside every chest-like screen, plus a key that sorts the open or looked-at chest. */
 public final class ChestSort {
     private static KeyMapping sortKey;
-    private static final Field LEFT = field("leftPos"), TOP = field("topPos"), WIDTH = field("imageWidth"), HOVERED = field("hoveredSlot");
+    private static final Field LEFT = field("leftPos"), TOP = field("topPos"), WIDTH = field("imageWidth"),
+            HEIGHT = field("imageHeight"), LABEL_Y = field("inventoryLabelY"), HOVERED = field("hoveredSlot");
 
     private ChestSort() {}
 
@@ -57,19 +61,48 @@ public final class ChestSort {
         });
     }
 
+    private static final int SORT_W = 30, STACK_W = 34, GAP = 2, TOTAL = SORT_W + GAP + STACK_W, H = 11;
+
     private static void addButtons(AbstractContainerScreen<?> cs) {
         int w = (Integer) get(WIDTH, cs, 176);
+        int h = (Integer) get(HEIGHT, cs, 166);
         int left = (Integer) get(LEFT, cs, (cs.width - w) / 2);
-        int top = (Integer) get(TOP, cs, 20);
-        int right = left + w - 7;
+        int top = (Integer) get(TOP, cs, (cs.height - h) / 2);
+        int label = (Integer) get(LABEL_Y, cs, h - 94);
+        // Everything already on the screen: other mods' buttons (Wurst puts Steal and Store in the title row) and slots.
+        List<int[]> taken = new ArrayList<>();
+        for (AbstractWidget o : Screens.getWidgets(cs)) {
+            if (o.visible) taken.add(new int[]{o.getX(), o.getY(), o.getWidth(), o.getHeight()});
+        }
+        for (Slot s : cs.getMenu().slots) taken.add(new int[]{left + s.x - 1, top + s.y - 1, 18, 18});
+        int[] at = place(left, top, w, h, label, cs.width, cs.height, taken);
+        if (at == null) return; // No free room: the sort key still works.
         String key = sortKey.isUnbound() ? "" : " (" + sortKey.getTranslatedKeyMessage().getString() + ")";
-        Screens.getWidgets(cs).add(Button.builder(Component.literal("Stack"), b -> send(ServerOps.STACK_OPEN))
-                .bounds(right - 34, top + 4, 34, 12)
-                .tooltip(Tooltip.create(Component.literal("Merge matching items into full stacks without moving things around"))).build());
         Screens.getWidgets(cs).add(Button.builder(Component.literal("Sort"), b -> send(ServerOps.SORT_OPEN))
-                .bounds(right - 34 - 2 - 30, top + 4, 30, 12)
+                .bounds(at[0], at[1], SORT_W, H)
                 .tooltip(Tooltip.create(Component.literal("Merge and sort everything in here" + key
                         + ".\nChange the order on Item Giver's Inventory page."))).build());
+        Screens.getWidgets(cs).add(Button.builder(Component.literal("Stack"), b -> send(ServerOps.STACK_OPEN))
+                .bounds(at[0] + SORT_W + GAP, at[1], STACK_W, H)
+                .tooltip(Tooltip.create(Component.literal("Merge matching items into full stacks without moving things around"))).build());
+    }
+
+    /**
+     * Picks the first free spot for the buttons: beside the "Inventory" label, in the title row, above the
+     * window, below it, or to its right. Null if all of them are taken.
+     */
+    static int[] place(int left, int top, int w, int h, int label, int screenW, int screenH, List<int[]> taken) {
+        int x = left + w - 7 - TOTAL;
+        int[][] spots = {{x, top + label - 1}, {x, top + 4}, {x, top - H - 2}, {x, top + h + 2}, {left + w + 3, top + 4}};
+        for (int[] s : spots) {
+            if (s[0] < 0 || s[1] < 0 || s[0] + TOTAL > screenW || s[1] + H > screenH) continue;
+            boolean free = true;
+            for (int[] t : taken) {
+                if (s[0] < t[0] + t[2] && t[0] < s[0] + TOTAL && s[1] < t[1] + t[3] && t[1] < s[1] + H) { free = false; break; }
+            }
+            if (free) return s;
+        }
+        return null;
     }
 
     private static boolean typing(Screen s) {
