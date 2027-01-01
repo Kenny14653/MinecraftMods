@@ -24,6 +24,8 @@ public final class ItemGiverClient implements ClientModInitializer {
         pos2Key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.itemgiver.pos2", InputConstants.Type.KEYSYM, 93 /* ] */, KeyMapping.Category.MISC));
 
+        ChestSort.register();
+
         ClientPlayNetworking.registerGlobalReceiver(SettingsPayload.TYPE,
                 (payload, ctx) -> ctx.client().execute(() -> AdminScreen.receive(payload.json(), payload.canEdit())));
 

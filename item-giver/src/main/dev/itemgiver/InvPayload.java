@@ -5,7 +5,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Inventory tools. See InvOps for the actions. */
+/** Inventory tools. See ServerOps for the actions. */
 public record InvPayload(int action) implements CustomPacketPayload {
     public static final Type<InvPayload> TYPE = new Type<>(ItemGiver.id("inventory"));
     public static final StreamCodec<RegistryFriendlyByteBuf, InvPayload> CODEC =

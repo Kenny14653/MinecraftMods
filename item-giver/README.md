@@ -5,7 +5,7 @@ and variant, items from other mods, and blocks that normally have no item (end p
 nether portal, lava, water, fire and more). There are also pages for kits, mobs, build tools,
 random items, inventory tools and server settings.
 
-**Download:** [itemgiver-2.1.0.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.1.0) · Minecraft 26.2 · Fabric · needs Fabric API
+**Download:** [itemgiver-2.2.0.jar](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.0) · Minecraft 26.2 · Fabric · needs Fabric API
 
 ## Keys
 | Key | What it does |
@@ -13,6 +13,7 @@ random items, inventory tools and server settings.
 | **G** | Open Item Giver |
 | **[** | Set build Pos 1 to the block you're looking at |
 | **]** | Set build Pos 2 to the block you're looking at |
+| **R** | Sort the open chest or other storage (over your own inventory it sorts that). While playing, sorts the container you're looking at |
 
 Change them in **Options → Controls → Key Binds → Miscellaneous**.
 
@@ -59,8 +60,13 @@ Boosted (up to 10) or Extreme (up to 255). You see each result first, then Give,
 Customize or save it.
 
 ### Inventory
-Sort inventory (hotbar kept), sort everything, stack duplicates, sort ender chest, save as kit,
-and clear hotbar, inventory or everything (each clear asks you to confirm).
+Sort inventory (hotbar kept), sort everything, stack duplicates, sort the chest you're looking at,
+sort ender chest, sort inside the shulker boxes and bundles you carry, save as kit, and clear hotbar, inventory or everything (each clear asks you to confirm).
+
+**Sorting storage:** chests, double chests, barrels, shulker boxes, ender chests, hoppers, dispensers,
+droppers, chest minecarts and boats, donkey and llama chests, and most other mods' storage get **Sort**
+and **Stack** buttons when you open them. **Sort by** picks the order (type, name or amount) and **Chest
+buttons** hides the buttons. Furnaces, crafting tables and other machines are left alone.
 
 ### Admin (servers)
 Who can use the mod (operators or everyone), on/off switches for hidden blocks, mob spawning,
@@ -79,6 +85,8 @@ of the item.
 - `config/itemgiver-server.json`: server rules.
 
 ## Changelog
+- **2.2.0:** Sort chests, shulker boxes and any other storage: buttons in the container, the R key, sorting
+  what you look at, and sorting inside carried shulkers and bundles. Sort by type, name or amount.
 - **2.1.0:** Kits, Mobs, Build, Random, Inventory and Admin pages; give to other players; navigation bar.
 - **2.0.0:** Category sidebar, favorites, recently given, sorting, search history and suggestions,
   keyboard navigation, give modes, item editor.

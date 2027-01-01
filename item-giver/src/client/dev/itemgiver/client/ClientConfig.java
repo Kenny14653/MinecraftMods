@@ -37,6 +37,10 @@ public final class ClientConfig {
     public static boolean kitsInitialized = false;
     public static final List<JsonObject> spawnSetups = new ArrayList<>();
     public static String recipient = "";
+    /** Order for the Inventory page and the Sort buttons in chests: 0 type, 1 name, 2 amount. */
+    public static int invOrder = 0;
+    /** Show Sort and Stack buttons inside chests and other storage. */
+    public static boolean chestButtons = true;
     // Build tools
     public static net.minecraft.core.BlockPos pos1, pos2;
     public static int buildShape = 0, buildRadius = 5, buildHeight = 5;
@@ -68,6 +72,8 @@ public final class ClientConfig {
             if (o.has("lastCategory")) lastCategory = o.get("lastCategory").getAsString();
             if (o.has("lastSearch")) lastSearch = o.get("lastSearch").getAsString();
             if (o.has("amount")) amount = o.get("amount").getAsString();
+            if (o.has("invOrder")) invOrder = Math.max(0, Math.min(2, o.get("invOrder").getAsInt()));
+            if (o.has("chestButtons")) chestButtons = o.get("chestButtons").getAsBoolean();
             if (o.has("sort")) sort = o.get("sort").getAsInt();
             if (o.has("giveMode")) giveMode = o.get("giveMode").getAsInt();
             if (o.has("closeAfterGive")) closeAfterGive = o.get("closeAfterGive").getAsBoolean();
@@ -137,6 +143,8 @@ public final class ClientConfig {
             o.addProperty("lastSearch", lastSearch);
             o.addProperty("amount", amount);
             o.addProperty("sort", sort);
+            o.addProperty("invOrder", invOrder);
+            o.addProperty("chestButtons", chestButtons);
             o.addProperty("giveMode", giveMode);
             o.addProperty("closeAfterGive", closeAfterGive);
             o.addProperty("playSound", playSound);

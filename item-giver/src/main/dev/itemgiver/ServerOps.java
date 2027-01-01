@@ -29,7 +29,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -180,56 +179,106 @@ public final class ServerOps {
 
     // ---------- Inventory tools ----------
 
-    public static final int SORT_MAIN = 0, SORT_ALL = 1, STACK = 2, SORT_ENDER = 3, CLEAR_ALL = 4, CLEAR_HOTBAR = 5, CLEAR_MAIN = 6;
+    public static final int SORT_MAIN = 0, SORT_ALL = 1, STACK = 2, SORT_ENDER = 3, CLEAR_ALL = 4, CLEAR_HOTBAR = 5, CLEAR_MAIN = 6,
+            SORT_OPEN = 7, STACK_OPEN = 8, SORT_LOOK = 9, SORT_CARRIED = 10;
+    /** The sort order is sent together with the action: action + ORDER_STEP * order. */
+    public static final int ORDER_STEP = 100;
+    private static final double REACH = 6;
 
-    static void inventory(ServerPlayer player, int action) {
+    static void inventory(ServerPlayer player, int packed) {
+        if (packed < 0) return;
+        int action = packed % ORDER_STEP, order = packed / ORDER_STEP;
         var inv = player.getInventory();
         switch (action) {
-            case SORT_MAIN -> { sort(inv, 9, 36, true); msg(player, "Sorted your inventory (hotbar kept).", ChatFormatting.GREEN); }
-            case SORT_ALL -> { sort(inv, 0, 36, true); msg(player, "Sorted your whole inventory.", ChatFormatting.GREEN); }
-            case STACK -> { sort(inv, 0, 36, false); msg(player, "Stacked duplicate items together.", ChatFormatting.GREEN); }
-            case SORT_ENDER -> { var ec = player.getEnderChestInventory(); sort(ec, 0, ec.getContainerSize(), true); msg(player, "Sorted your ender chest.", ChatFormatting.GREEN); }
+            case SORT_MAIN -> { Sorter.sort(Sorter.of(inv, 9, 36), true, order); msg(player, "Sorted your inventory (hotbar kept).", ChatFormatting.GREEN); }
+            case SORT_ALL -> { Sorter.sort(Sorter.of(inv, 0, 36), true, order); msg(player, "Sorted your whole inventory.", ChatFormatting.GREEN); }
+            case STACK -> { Sorter.sort(Sorter.of(inv, 0, 36), false, order); msg(player, "Stacked duplicate items together.", ChatFormatting.GREEN); }
+            case SORT_ENDER -> sortEnder(player, order);
             case CLEAR_ALL -> { for (int i = 0; i < 36; i++) inv.setItem(i, ItemStack.EMPTY); msg(player, "Cleared your inventory (armor and offhand kept).", ChatFormatting.GREEN); }
             case CLEAR_HOTBAR -> { for (int i = 0; i < 9; i++) inv.setItem(i, ItemStack.EMPTY); msg(player, "Cleared your hotbar.", ChatFormatting.GREEN); }
             case CLEAR_MAIN -> { for (int i = 9; i < 36; i++) inv.setItem(i, ItemStack.EMPTY); msg(player, "Cleared your inventory (hotbar kept).", ChatFormatting.GREEN); }
+            case SORT_OPEN -> sortOpen(player, true, order);
+            case STACK_OPEN -> sortOpen(player, false, order);
+            case SORT_LOOK -> sortLookedAt(player, order);
+            case SORT_CARRIED -> sortCarried(player, order);
             default -> { return; }
         }
         inv.setChanged();
         player.containerMenu.broadcastChanges();
     }
 
-    /** Merges identical stacks in [from, to); if reorder, also sorts them by item. Otherwise items keep their first slot. */
-    private static void sort(Container c, int from, int to, boolean reorder) {
-        List<ItemStack> merged = new ArrayList<>();
-        List<Integer> firstSlot = new ArrayList<>();
-        for (int i = from; i < to; i++) {
-            ItemStack s = c.getItem(i);
-            if (s.isEmpty()) continue;
-            s = s.copy();
-            for (int j = 0; j < merged.size() && !s.isEmpty(); j++) {
-                ItemStack m = merged.get(j);
-                if (ItemStack.isSameItemSameComponents(m, s) && m.getCount() < m.getMaxStackSize()) {
-                    int move = Math.min(s.getCount(), m.getMaxStackSize() - m.getCount());
-                    m.grow(move);
-                    s.shrink(move);
-                }
+    private static void sortEnder(ServerPlayer player, int order) {
+        var ec = player.getEnderChestInventory();
+        Sorter.sort(Sorter.of(ec, 0, ec.getContainerSize()), true, order);
+        ec.setChanged();
+        bar(player, "Sorted your ender chest", ChatFormatting.GREEN);
+    }
+
+    /** Sorts whatever storage the player has open. */
+    private static void sortOpen(ServerPlayer player, boolean reorder, int order) {
+        if (player.isSpectator()) return;
+        var menu = player.containerMenu;
+        List<net.minecraft.world.inventory.Slot> slots = Sorter.storageSlots(menu, player);
+        if (slots.isEmpty() || !menu.stillValid(player)) { bar(player, "This can't be sorted", ChatFormatting.YELLOW); return; }
+        if (!Sorter.sort(Sorter.of(slots), reorder, order)) { bar(player, "This one only allows certain items in certain slots, so it wasn't changed", ChatFormatting.YELLOW); return; }
+        bar(player, reorder ? "Sorted" : "Stacked duplicates", ChatFormatting.GREEN);
+    }
+
+    /** Sorts the chest, barrel, shulker box, chest minecart... the player is looking at, without opening it. */
+    private static void sortLookedAt(ServerPlayer player, int order) {
+        if (player.isSpectator()) return;
+        ServerLevel level = player.level();
+        HitResult hit = net.minecraft.world.entity.projectile.ProjectileUtil.getHitResultOnViewVector(player,
+                e -> e instanceof Container && e.isPickable(), REACH);
+        Container c = null;
+        if (hit instanceof net.minecraft.world.phys.EntityHitResult eh && eh.getEntity() instanceof Container ec) {
+            if (ec instanceof net.minecraft.world.entity.vehicle.ContainerEntity v) v.unpackChestVehicleLootTable(player);
+            c = ec;
+        } else if (hit instanceof BlockHitResult bh && hit.getType() == HitResult.Type.BLOCK) {
+            BlockPos pos = bh.getBlockPos();
+            if (level.getBlockState(pos).is(Blocks.ENDER_CHEST)) { sortEnder(player, order); return; }
+            var be = level.getBlockEntity(pos);
+            if (be instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity
+                    || be instanceof net.minecraft.world.level.block.entity.BrewingStandBlockEntity
+                    || be instanceof net.minecraft.world.level.block.entity.CrafterBlockEntity
+                    || be instanceof net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity) be = null;
+            if (be instanceof net.minecraft.world.level.block.entity.BaseContainerBlockEntity base && !base.canOpen(player)) {
+                bar(player, "That container is locked", ChatFormatting.RED);
+                return;
             }
-            if (!s.isEmpty()) { merged.add(s); firstSlot.add(i); }
+            if (be instanceof net.minecraft.world.RandomizableContainer r) r.unpackLootTable(player);
+            // Gives both halves of a double chest as one container.
+            if (be instanceof Container) c = net.minecraft.world.level.block.entity.HopperBlockEntity.getContainerAt(level, pos);
         }
-        for (int i = from; i < to; i++) c.setItem(i, ItemStack.EMPTY);
-        if (reorder) {
-            merged.sort(Comparator.comparingInt((ItemStack s) -> BuiltInRegistries.ITEM.getId(s.getItem()))
-                    .thenComparing(s -> s.getHoverName().getString())
-                    .thenComparing(s -> -s.getCount()));
-            for (int i = 0; i < merged.size(); i++) c.setItem(from + i, merged.get(i));
-        } else {
-            int next = from;
-            for (int i = 0; i < merged.size(); i++) {
-                int slot = firstSlot.get(i);
-                while (!c.getItem(slot).isEmpty()) slot = next++;
-                c.setItem(slot, merged.get(i));
-            }
+        if (c == null || c.getContainerSize() < Sorter.MIN_SIZE) {
+            bar(player, "Look at a chest, barrel, shulker box or other storage first (or open it and press Sort)", ChatFormatting.YELLOW);
+            return;
+        }
+        if (!Sorter.sort(Sorter.of(c, 0, c.getContainerSize()), true, order)) {
+            bar(player, "This one only allows certain items in certain slots, so it wasn't changed", ChatFormatting.YELLOW);
+            return;
         }
         c.setChanged();
+        bar(player, "Sorted it", ChatFormatting.GREEN);
+    }
+
+    /** Sorts the insides of every shulker box and bundle the player carries. */
+    private static void sortCarried(ServerPlayer player, int order) {
+        var inv = player.getInventory();
+        int found = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.isEmpty() || !Sorter.holdsItems(s)) continue;
+            found++;
+            ItemStack copy = s.copy();
+            if (Sorter.sortInside(copy, order)) inv.setItem(i, copy);
+        }
+        if (found == 0) msg(player, "You aren't carrying a shulker box or bundle with items in it.", ChatFormatting.YELLOW);
+        else msg(player, "Sorted inside " + found + (found == 1 ? " box or bundle." : " boxes and bundles."), ChatFormatting.GREEN);
+    }
+
+    /** Message above the hotbar, for things you might do many times in a row. */
+    private static void bar(ServerPlayer p, String s, ChatFormatting color) {
+        p.sendSystemMessage(Component.literal("[Item Giver] " + s).withStyle(color), true);
     }
 }

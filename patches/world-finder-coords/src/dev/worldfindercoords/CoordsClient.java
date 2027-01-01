@@ -51,10 +51,13 @@ public final class CoordsClient implements ClientModInitializer {
     private static int targetX, targetZ;
     private static boolean hasTarget;
     private static String targetDim = "";
+    /** Draw the saved waypoints on World Finder's map. */
+    static boolean showPoints = true;
 
     @Override
     public void onInitializeClient() {
         load();
+        MapPoints.register();
 
         ScreenEvents.AFTER_INIT.register((mc, screen, width, height) -> {
             if (!screen.getClass().getName().equals(WORLD_FINDER_SCREEN)) return;
@@ -86,6 +89,7 @@ public final class CoordsClient implements ClientModInitializer {
                         .build();
                 Screens.getWidgets(screen).add(clear);
             }
+            MapPoints.attach(screen, width);
         });
 
         // When you share a location in chat (World Finder's "Chat" button, or typing "[Name] x / y / z"), track it.
@@ -142,7 +146,7 @@ public final class CoordsClient implements ClientModInitializer {
                 colors.add(0xFFFFD866);
                 String here = mc.level == null ? "" : mc.level.dimension().identifier().toString();
                 if (!targetDim.isEmpty() && !targetDim.equals(here)) {
-                    lines.add("In the " + prettify(targetDim));
+                    lines.add("In the " + prettify(targetDim).replaceFirst("^The ", ""));
                     colors.add(0xFFFFE9A8);
                 } else if (dist <= 2) {
                     lines.add("You're here!");
@@ -198,6 +202,21 @@ public final class CoordsClient implements ClientModInitializer {
         }
     }
 
+    static void track(Point p) {
+        setTarget(p.name, p.x, p.z);
+        targetDim = p.dimension;
+        save();
+    }
+
+    static boolean isTracking(Point p) {
+        return hasTarget && targetX == p.x && targetZ == p.z && p.name.equals(targetName) && p.dimension.equals(targetDim);
+    }
+
+    static void untrack() {
+        hasTarget = false;
+        save();
+    }
+
     private static void setTarget(String name, int x, int z) {
         targetName = name.isBlank() ? "Target" : name.strip();
         targetX = x;
@@ -207,7 +226,7 @@ public final class CoordsClient implements ClientModInitializer {
         save();
     }
 
-    private static String prettify(String id) {
+    static String prettify(String id) {
         String s = id.startsWith("#") ? id.substring(1) : id;
         int colon = s.indexOf(':');
         if (colon >= 0) s = s.substring(colon + 1);
@@ -249,6 +268,7 @@ public final class CoordsClient implements ClientModInitializer {
             if (!Files.exists(file())) return;
             List<String> l = Files.readAllLines(file());
             enabled = !l.isEmpty() && l.get(0).trim().toLowerCase(Locale.ROOT).equals("true");
+            showPoints = l.size() < 6 || !l.get(5).trim().equals("false");
             if (l.size() >= 4 && !l.get(1).isBlank()) {
                 targetX = Integer.parseInt(l.get(1).trim());
                 targetZ = Integer.parseInt(l.get(2).trim());
@@ -261,10 +281,10 @@ public final class CoordsClient implements ClientModInitializer {
         }
     }
 
-    private static void save() {
+    static void save() {
         try {
             String t = hasTarget ? targetX + "\n" + targetZ + "\n" + targetName + "\n" + targetDim : "\n\n\n";
-            Files.writeString(file(), enabled + "\n" + t + "\n");
+            Files.writeString(file(), enabled + "\n" + t + "\n" + showPoints + "\n");
         } catch (Exception ignored) {
         }
     }

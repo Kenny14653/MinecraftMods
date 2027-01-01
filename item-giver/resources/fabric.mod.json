@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "itemgiver",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "name": "Item Giver",
-  "description": "Press G for a menu that gives any item (creative items, variants, other mods, hidden blocks) with favorites, an item editor, kits, mob spawning, build tools, random generators, inventory sorting and server admin settings.",
+  "description": "Press G for a menu that gives any item (creative items, variants, other mods, hidden blocks) with favorites, an item editor, kits, mob spawning, build tools, random generators, inventory, chest and shulker sorting, and server admin settings.",
   "authors": [
     "Made with Claude"
   ],

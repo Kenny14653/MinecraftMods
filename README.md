@@ -9,14 +9,14 @@ or straight from the [downloads folder](downloads/).
 
 | Mod | What it does | Key | Download |
 |---|---|---|---|
-| [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, inventory sorting and server settings. | **G** | [v2.1.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.1.0) |
+| [Item Giver](item-giver/) | A menu that gives you any item, including blocks with no item (end portal, lava, fire). Also has favorites, an item editor, kits, mob spawning, build tools, random items, sorting for your inventory, chests and shulkers, and server settings. | **G**, **R** | [v2.2.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/item-giver-v2.2.0) |
 | [Effect Menu](effect-menu/) | Give yourself any potion effect at any level and time, several at once, with presets, one-click tools, a random generator, automation and an effect HUD. | **K** | [v2.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/effect-menu-v2.0.0) |
 | [Netherrack Furnace](netherrack-furnace/) | Java port of willy's Bedrock add-on: a faster furnace made from netherrack. Easy, Normal and Hard recipe versions. | none | [v1.0.0](https://github.com/Kenny14653/MinecraftMods/releases/tag/netherrack-furnace-v1.0.0) |
 | [Max Level 255](max-level-255/) | Raises enchantment max levels to 255, or past it with Max Enchant's Shift+J. | none | [v1.0.1](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-level-255-v1.0.1) |
 | [Max Enchant](max-enchant/) | Press J to put every enchantment that fits your held item on it. Shift+J sets the level (past 255 too). | **J**, **Shift+J** | [v1.0.3](https://github.com/Kenny14653/MinecraftMods/releases/tag/max-enchant-v1.0.3) |
 | [FallingTree: No Limit](patches/fallingtree-no-limit/) | Edited FallingTree with no tree size limit, so giant trees fall in one go. | none | [v25-nolimit](https://github.com/Kenny14653/MinecraftMods/releases/tag/fallingtree-no-limit-v25) |
 | [Effortless Building: Unlocked](patches/effortless-building-unlocked/) | Edited Effortless Building where Functional Settings work without cheats or operator status. | none | [v4.3-unlocked](https://github.com/Kenny14653/MinecraftMods/releases/tag/effortless-building-unlocked-v4.3) |
-| [World Finder: Coords](patches/world-finder-coords/) | Edited World Finder with an on-screen coordinates checkbox and structure tracking (distance and direction). | none | [v0.2.1-1-coords](https://github.com/Kenny14653/MinecraftMods/releases/tag/world-finder-coords-v0.2.1-1) |
+| [World Finder: Waypoints and Coords](patches/world-finder-coords/) | Edited World Finder with saved waypoints on the map, an on-screen coordinates checkbox and structure tracking (distance and direction). | **U** | [v0.2.1-1-waypoints](https://github.com/Kenny14653/MinecraftMods/releases/tag/world-finder-waypoints-v0.2.1-1) |
 
 The three "edited" mods replace the original mod. Keep only one copy of each mod in your `mods` folder.
 
@@ -58,6 +58,7 @@ Each mod has its own page with full instructions. The short version:
 - **Max Level 255:** nothing to open; it follows the level you set with Shift+J.
 - **FallingTree No Limit, Effortless Building Unlocked:** nothing to open; they just
   work.
+- **World Finder waypoints:** press **U** to save where you are, or right-click the map and pick **Waypoint**.
 - **World Finder Coords:** open World Finder's map and tick **Show coords**. Click **Chat** on a
   structure to track it under your coordinates.
 
@@ -90,6 +91,7 @@ See [BUILDING.md](BUILDING.md).
   See [its page](netherrack-furnace/) for credit.
 
 ## Changelog
+- **2026-12-31:** Item Giver 2.2.0 (sort chests, shulkers and any other storage) and World Finder waypoints.
 - **2026-12-24:** Back to the 1.0 versions with one change: Max Enchant 1.0.3 and Max Level 255 1.0.1 let the level go past 255 (Shift+J sets it).
 - **2026-12-24:** Max Enchant 2.0.0 and Max Level 2.0.0 (no menus: keys, commands and config files).
 - **2026-12-24:** Added Max Enchant 1.0.2.
